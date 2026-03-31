@@ -1,5 +1,6 @@
 "use client";
 
+import ActionButton from "@/components/UsersTable/ActionButton";
 import Link from "next/link";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -70,26 +71,6 @@ const steps: OrderStep[] = [
   { label: "Ready", status: "done" },
   { label: "Delivered", status: "done" },
 ];
-
-// ── Action Button ─────────────────────────────────────────────────────────────
-function ActionButton({
-  icon,
-  label,
-}: {
-  icon: React.ReactNode;
-  label: string;
-}) {
-  return (
-    <button
-      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 dark:border-white/10
-      text-sm font-medium text-gray-700 dark:text-gray-300
-      hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
-    >
-      <span className="text-gray-400">{icon}</span>
-      {label}
-    </button>
-  );
-}
 
 // ── Step indicator ────────────────────────────────────────────────────────────
 function StepIndicator({ steps }: { steps: OrderStep[] }) {
@@ -234,7 +215,7 @@ export default function OrderDetailPage() {
             {/* Item row */}
             <div className="flex items-start gap-5 pb-7 border-b border-gray-100 dark:border-white/5">
               {/* Book cover placeholder */}
-              <div className="w-20 h-28 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-500/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <div className="w-28 h-28 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-500/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                 <svg
                   className="w-9 h-9 text-amber-300"
                   fill="none"
@@ -259,7 +240,7 @@ export default function OrderDetailPage() {
                   </span>
                 </div>
                 <p className="text-xs text-gray-400 mb-3">
-                  Format: {order.item.format} • Language: {order.item.language}
+                  Format: {order.item.format} • Language: {order.item.language} 
                 </p>
                 <div className="flex gap-2">
                   <span className="text-xs font-medium px-3 py-1 rounded-md bg-gray-100 text-gray-500 dark:bg-white/10 dark:text-gray-400">
@@ -446,7 +427,7 @@ export default function OrderDetailPage() {
                   blue: false,
                 },
                 { label: "Pages", value: order.orderInfo.pages, blue: false },
-              ].map(({ label, value, blue }) => (
+              ].map(({ label, value,  blue }) => (
                 <div
                   key={label}
                   className="flex items-center justify-between gap-2"
